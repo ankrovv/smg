@@ -162,7 +162,8 @@ pub enum ResponseInputOutputItem {
     },
     #[serde(rename = "function_call")]
     FunctionToolCall {
-        id: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        id: Option<String>,
         call_id: String,
         name: String,
         arguments: String,
@@ -173,6 +174,7 @@ pub enum ResponseInputOutputItem {
     },
     #[serde(rename = "function_call_output")]
     FunctionCallOutput {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
         id: Option<String>,
         call_id: String,
         output: String,
@@ -213,7 +215,6 @@ pub enum ResponseContentPart {
     OutputText {
         text: String,
         #[serde(default)]
-        #[serde(skip_serializing_if = "Vec::is_empty")]
         annotations: Vec<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
         logprobs: Option<ChatLogProbs>,
@@ -263,10 +264,12 @@ pub enum ResponseOutputItem {
     },
     #[serde(rename = "function_call")]
     FunctionToolCall {
-        id: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        id: Option<String>,
         call_id: String,
         name: String,
         arguments: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
         output: Option<String>,
         status: String,
     },
@@ -1500,7 +1503,7 @@ impl ResponseOutputItem {
         status: String,
     ) -> Self {
         Self::FunctionToolCall {
-            id,
+            id: Some(id),
             call_id,
             name,
             arguments,
